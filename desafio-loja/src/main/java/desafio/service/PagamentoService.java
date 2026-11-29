@@ -5,7 +5,9 @@ import java.util.logging.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import desafio.dto.GatewayResposta;
 import desafio.dto.PagamentoRequest;
+import desafio.gateway.GatewayPagamentoSimulado;
 import desafio.model.Pagamento;
 import desafio.model.Produto;
 import desafio.repository.PagamentoRepository;
@@ -17,6 +19,8 @@ public class PagamentoService {
     private ProdutoRepository produtoRepository;
 	@Autowired
 	private PagamentoRepository pagamentoRepository;
+	@Autowired
+	private GatewayPagamentoSimulado gatewayPagamento;
 
     private Logger logger =
             Logger.getLogger(PagamentoService.class.getName());
@@ -45,8 +49,16 @@ public class PagamentoService {
     	//status inicial
     	pagamento.setStatus("PENDENTE");
     	
+    	//enviar o pagamento para o gatware simulado
+    	
+    	GatewayResposta responsta = gatewayPagamento.processarPagamento(pagamento);
+    	
+    	pagamento.setIdGateware(responsta.getIdTransacao());
+    	pagamento.setStatus(responsta.getStatus());
+    	pagamento.setMensagem(responsta.getMensagem());
+    	
+    	logger.info("resposta do gatware "+responsta.getMensagem());
     	//salva no banco de dados
-    	logger.info("salvando o pagamento: "+pagamento);
     	return pagamentoRepository.save(pagamento);
     }
 

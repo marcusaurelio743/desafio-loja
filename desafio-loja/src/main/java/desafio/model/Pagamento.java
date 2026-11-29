@@ -30,12 +30,14 @@ public class Pagamento implements Serializable {
 	private BigDecimal valor;
 	private String metodo;
 	private String status;
+	private String idGateware;
+	private String mensagem;
 
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumn(name = "produto_id", nullable = false)
 	private Produto produto;
 
-	private String gatewayId;
+	
 
 	private LocalDateTime dataCriacao;
 
@@ -43,6 +45,17 @@ public class Pagamento implements Serializable {
 	public void prePersist() {
 		dataCriacao = LocalDateTime.now();
 	}
+	
+
+	public String getIdGateware() {
+		return idGateware;
+	}
+
+
+	public void setIdGateware(String idGateware) {
+		this.idGateware = idGateware;
+	}
+
 
 	public Long getId() {
 		return id;
@@ -100,13 +113,7 @@ public class Pagamento implements Serializable {
 		this.produto = produto;
 	}
 
-	public String getGatewayId() {
-		return gatewayId;
-	}
-
-	public void setGatewayId(String gatewayId) {
-		this.gatewayId = gatewayId;
-	}
+	
 
 	public LocalDateTime getDataCriacao() {
 		return dataCriacao;
@@ -115,13 +122,32 @@ public class Pagamento implements Serializable {
 	public void setDataCriacao(LocalDateTime dataCriacao) {
 		this.dataCriacao = dataCriacao;
 	}
+	
+
+	public String getMensagem() {
+		return mensagem;
+	}
+
+
+	public void setMensagem(String mensagem) {
+		this.mensagem = mensagem;
+	}
+
 
 	@Override
 	public String toString() {
 		return "Pagamento [id=" + id + ", nomeCliente=" + nomeCliente + ", emailCliente=" + emailCliente + ", valor="
-				+ valor + ", metodo=" + metodo + ", status=" + status + ", produto=" + produto + ", gatewayId="
-				+ gatewayId + ", dataCriacao=" + dataCriacao + "]";
+				+ valor + ", metodo=" + metodo + ", status=" + status + ", idGateware=" + idGateware + ", mensagem="
+				+ mensagem + ", produto=" + produto + ", dataCriacao=" + dataCriacao + "]";
 	}
+
+
+	
+
+
+	
+
+	
 	
 
 }
